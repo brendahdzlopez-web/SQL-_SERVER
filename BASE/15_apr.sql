@@ -43,3 +43,6 @@ insert into Studenti
 values 
     ('Emanuela','Pippo','F'),
     ('Melania','Todaro','F');   
+
+
+   

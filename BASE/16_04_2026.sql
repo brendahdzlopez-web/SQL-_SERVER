@@ -47,7 +47,9 @@ SELECT * FROM Studenti where StudenteId = 3;
 -- Inserimento delle righe nella tabella studenti
 INSERT INTO Studenti (Nome, Cognome, Email, Genere)
 VALUES
-('Mario','Rossi','mario1@email.com','M'),
+('Emanuela','Pippo','emanuela@email.com','F'), -- ID 1
+('Melania','Todaro','melania@email.com','F'),  -- ID 2
+('Mario','Rossi','mario1@email.com','M'),      -- ID 3
 ('Luca','Bianchi','luca2@email.com','M'),
 ('Giulia','Verdi','giulia3@email.com','F'),
 ('Anna','Ferrari','anna4@email.com','F'),
@@ -111,4 +113,14 @@ FROM Studenti
 where Nome IN ('Alice', 'Melania' , 'Giulia') AND Email IS NOT NULL;
 
 select * from Studenti WHERE Email is null;
+
+
+/*
+	OPERATORE IN
+	Serve a verificare si un valore appartiene a una lista specifica.
+	È più veloce che scrivere tanti "OR".
+*/
+-- Esempio: Cerca solo gli studenti che si chiamano Alice, Melania o Giulia
+SELECT * FROM Studenti 
+WHERE Nome IN ('Alice', 'Melania', 'Giulia') AND Email IS NOT NULL;
 

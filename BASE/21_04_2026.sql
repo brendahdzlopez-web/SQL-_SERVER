@@ -1,10 +1,10 @@
-SELECT * FROM dipendenti;
+SELECT * FROM Dipendenti;
 
 -- UPDATE CON CONDIZIONI (IMPORTANTISSIMO)
 -- Aumenta stipendio solo a chi guadagna meno di 2500
 UPDATE Dipendenti
-SET Salario = Salario + 200
-WHERE Salario < 2500;
+SET Stipendio = Stipendio + 200
+WHERE Stipendio < 2500;
 
 ALTER TABLE Dipendenti --- se agrega la columna de telefono
 ADD Telefono NVARCHAR(30);
@@ -13,7 +13,7 @@ ALTER TABLE Dipendenti --- se agrega la columna de telefono
 ADD Indirizzo NVARCHAR(30);
 
 Alter Table Dipendenti -- sirve para cancelar una columna
-DROP COLUMN Telefono
+DROP COLUMN Telefono;
 
 
 UPDATE Dipendenti
@@ -89,6 +89,7 @@ SELECT
     o.Totale AS 'Prezzo totale'
 FROM Clienti AS cl 
 INNER JOIN Ordini AS o ON o.ClienteID = cl.ClienteID
+INNER JOIN DettagliOrdine AS d ON d.OrdineID = o.OrdineID;
 -- a condizzione che il ClienteID della tabella ordini è uguale al Cliente de
 --Clienti.ClienteID=1
 --- Ordini.ClienteID=1
@@ -104,7 +105,7 @@ SELECT
     r.Nome AS 'Nome del Reparto',
     r.Sede
 FROM Dipendenti AS d
-INNER JOIN Reparti AS r ON d.RepartoID = r.RepartoID
+INNER JOIN Reparti AS r ON d.RepartoID = r.RepartoID;
 
 
 

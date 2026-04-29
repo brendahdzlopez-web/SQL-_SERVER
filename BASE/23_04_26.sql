@@ -1,8 +1,11 @@
-USE AziendaDb
+USE AziendaDb;
+GO
 
 /*
 SUM, AVG, COUNT, MIN e MAX
 permettono calcoli su gruppi di dati in sql server
+
++ - / * %
 
 */
 
@@ -10,7 +13,7 @@ permettono calcoli su gruppi di dati in sql server
 
 SELECT
   COUNT(*) AS 'Totale rigue'
-FROM Assegnazioni
+FROM Assegnazioni;
 
 SELECT 
     COUNT(A.Ruolo) AS 'Tot righe'
@@ -21,8 +24,8 @@ SELECT
 FROM Clienti c;
 
 SELECT
-  COUNT(Email)
-FROM Clienti
+  COUNT(Email) AS 'Email Totali'
+FROM Clienti;
 
 ---- AVG = per la media
 
@@ -32,9 +35,9 @@ FROM Dipendenti;
 
 SELECT 
     COUNT(*) AS NumRighe,
-    MIN(Stipendio) AS 'Stipendio minimo'
-    AVG(Stipendio) as 'Stipendio media'  ---- profesor
-    MAX(Stipendio) AS 'Stipendio massimo'
+    MIN(Stipendio) AS 'Stipendio minimo',
+    AVG(Stipendio) AS 'Stipendio media',  
+    MAX(Stipendio) AS 'Stipendio massimo',
     SUM(Stipendio) AS 'Totale Stipendio'
 FROM Dipendenti;
 
@@ -74,17 +77,20 @@ Sede
 */
 
 SELECT
-	d.Nome + ' - ' + d.Cognome AS 'Nome completo del dipendente',
-	d.Stipendio,
-	AVG(d.stipendio) AS 'Stipendio medio',
-	R.Nome AS 'Nome del Reparto',
-	R.Sede
-	FROM Dipendenti AS d
-	INNER JOIN Reparti AS r ON d.RepartoID = r.RepartoID
-	GROUP BY d.Nome, d.Cognome, d.Stipendio, r.Nome, r.Sede
-	ORDER BY r.Nome DESC
+    d.Nome + ' - ' + d.Cognome AS 'Nome completo del dipendente',
+    d.Stipendio,
+    AVG(d.Stipendio) AS 'Stipendio medio reparto',
+    r.Nome AS 'Nome del Reparto',
+    r.Sede
+FROM Dipendenti AS d
+INNER JOIN Reparti AS r ON d.RepartoID = r.RepartoID
+GROUP BY d.Nome, d.Cognome, d.Stipendio, r.Nome, r.Sede
+ORDER BY r.Nome DESC;
 
-    
+
+    --- 
+
+
 
 
 
